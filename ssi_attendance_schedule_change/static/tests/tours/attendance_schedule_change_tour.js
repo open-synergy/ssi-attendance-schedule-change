@@ -124,9 +124,12 @@ odoo.define("ssi_attendance_schedule_change.attendance_schedule_change_tour", fu
                     ".o_field_x2many[name='detail_ids'] .o_field_x2many_list_row_add a",
             },
             {
+                // Without "run", tour 14.0 types "Test" into the input, the
+                // search finds nothing and the dropdown stays closed.
                 content: "Open the Attendance Schedule dropdown",
                 trigger:
                     ".o_field_x2many[name='detail_ids'] .o_selected_row .o_field_many2one[name='schedule_id'] input",
+                run: "click",
             },
             {
                 content: "Pick the first slot of the timesheet",
