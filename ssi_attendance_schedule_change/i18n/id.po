@@ -1,0 +1,1138 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_attendance_schedule_change
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"PO-Revision-Date: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: New end time is not after the new start time\n"
+"Solution: Set an end time later than the start time\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Waktu selesai baru tidak sesudah waktu mulai baru\n"
+"Solusi: Isi waktu selesai yang lebih akhir dari waktu mulai\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Schedule slot %s already has attendance\n"
+"Solution: Remove the line of this slot\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Slot jadwal %s sudah memiliki absensi\n"
+"Solusi: Hapus baris slot ini\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Schedule slot %s does not belong to timesheet %s\n"
+"Solution: Choose a slot of the selected timesheet\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Slot jadwal %s bukan milik lembar waktu %s\n"
+"Solusi: Pilih slot dari lembar waktu yang dipilih\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Schedule slot %s is listed more than once\n"
+"Solution: Keep only one line for each slot\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Slot jadwal %s tercantum lebih dari sekali\n"
+"Solusi: Sisakan hanya satu baris untuk setiap slot\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Schedule slot %s was changed after it was added to this document\n"
+"Solution: Cancel this document and create a new one\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Slot jadwal %s diubah setelah ditambahkan ke dokumen ini\n"
+"Solusi: Batalkan dokumen ini dan buat yang baru\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: The document has no detail line\n"
+"Solution: Add at least one schedule slot to change\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen tidak memiliki baris detail\n"
+"Solusi: Tambahkan minimal satu slot jadwal yang akan diubah\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: The line of schedule slot %s does not change anything\n"
+"Solution: Set a new start or end time, or remove the line\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris slot jadwal %s tidak mengubah apa pun\n"
+"Solusi: Isi waktu mulai atau selesai yang baru, atau hapus barisnya\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Timesheet %s is not in progress\n"
+"Solution: Use a timesheet that is in progress\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Lembar waktu %s tidak dalam proses\n"
+"Solusi: Gunakan lembar waktu yang dalam proses\n"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__schedule_change_id
+msgid "# Attendance Schedule Change"
+msgstr "No. Perubahan Jadwal Absensi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__timesheet_id
+msgid "# Timesheet"
+msgstr "No. Lembar Waktu"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_needaction
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_needaction
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__active
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_state
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_state
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_direct_all_subordinate_group
+msgid "All Subordinate"
+msgstr "Semua Bawahan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__allowed_reason_ids
+msgid "Allowed Reasons"
+msgstr "Alasan yang Diizinkan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__allowed_timesheet_ids
+msgid "Allowed Timesheets"
+msgstr "Lembar Waktu yang Diizinkan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_ids
+msgid "Allowed reasons when the selection method is Manual."
+msgstr "Alasan yang diizinkan saat metode pemilihan adalah Manual."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__schedule_id
+msgid "Attendance Schedule"
+msgstr "Jadwal Absensi"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/hr_timesheet.py:0
+#: model:ir.actions.act_window,name:ssi_attendance_schedule_change.attendance_schedule_change_action
+#: model:ir.model,name:ssi_attendance_schedule_change.model_attendance_schedule_change
+#: model:ir.module.category,name:ssi_attendance_schedule_change.attendance_schedule_change_data_ownership_module_category
+#: model:ir.module.category,name:ssi_attendance_schedule_change.attendance_schedule_change_workflow_module_category
+#: model:ir.ui.menu,name:ssi_attendance_schedule_change.attendance_schedule_change_menu
+#: model:ir.ui.menu,name:ssi_attendance_schedule_change.menu_attendance_schedule_change_configuration
+#, python-format
+msgid "Attendance Schedule Change"
+msgstr "Perubahan Jadwal Absensi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model,name:ssi_attendance_schedule_change.model_attendance_schedule_change_detail
+msgid "Attendance Schedule Change - Detail"
+msgstr "Perubahan Jadwal Absensi - Detail"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.actions.act_window,name:ssi_attendance_schedule_change.attendance_schedule_change_reason_action
+#: model:ir.model,name:ssi_attendance_schedule_change.model_attendance_schedule_change_reason
+#: model:ir.ui.menu,name:ssi_attendance_schedule_change.attendance_schedule_change_reason_menu
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_reason_group
+msgid "Attendance Schedule Change Reason"
+msgstr "Alasan Perubahan Jadwal Absensi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.actions.act_window,name:ssi_attendance_schedule_change.attendance_schedule_change_type_action
+#: model:ir.model,name:ssi_attendance_schedule_change.model_attendance_schedule_change_type
+#: model:ir.ui.menu,name:ssi_attendance_schedule_change.attendance_schedule_change_type_menu
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_type_group
+msgid "Attendance Schedule Change Type"
+msgstr "Jenis Perubahan Jadwal Absensi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Mengisi Nomor Dokumen Manual"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__code
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__company_id
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Seluruh Perusahaan Turunan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan yang memiliki dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__create_uid
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__create_date
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__date
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__date
+msgid "Date of the schedule change request."
+msgstr "Tanggal pengajuan perubahan jadwal."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__department_id
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_search
+msgid "Department"
+msgstr "Departemen"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__detail_ids
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_form
+msgid "Details"
+msgstr "Detail"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_direct_subordinate_group
+msgid "Direct Subordinate"
+msgstr "Bawahan Langsung"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_hr_timesheet__display_name
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_hr_timesheet_attendance_schedule__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields.selection,name:ssi_attendance_schedule_change.selection__attendance_schedule_change_type__reason_selection_method__domain
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_type_view_search
+msgid "Domain"
+msgstr "Domain"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan Selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Selesai'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_search
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__employee_partner_id
+msgid "Employee Partner"
+msgstr "Mitra Karyawan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__old_date_end
+msgid "End time of the slot before the change."
+msgstr "Waktu selesai slot sebelum diubah."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__employee_partner_id
+msgid ""
+"Enter here the private address of the employee, not the one linked to your "
+"company."
+msgstr "Masukkan di sini alamat pribadi karyawan, bukan alamat yang terhubung dengan perusahaan Anda."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_type_icon
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_type_icon
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_attendance_schedule_change
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_type_view_search
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_hr_timesheet__id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_hr_timesheet_attendance_schedule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_exception_icon
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_exception_icon
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_unread
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_unread
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_needaction
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_has_error
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_has_sms_error
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_has_error
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_has_sms_error
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_has_error
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan memiliki kesalahan pengiriman."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_is_follower
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_is_follower
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__job_id
+msgid "Job Position"
+msgstr "Jabatan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_hr_timesheet____last_update
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_hr_timesheet_attendance_schedule____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__write_uid
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__write_date
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__manager_id
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields.selection,name:ssi_attendance_schedule_change.selection__attendance_schedule_change_type__reason_selection_method__manual
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_type_view_search
+msgid "Manual"
+msgstr "Manual"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengedit nomor dokumen"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__active
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__code
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengidentifikasi unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Template penomoran harus disetel untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_has_error
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_has_error
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_selection_method
+msgid ""
+"Method used to filter the reasons available for this type. Manual: pick from"
+" a fixed list. Domain: filter with an Odoo domain expression. Python Code: "
+"compute programmatically."
+msgstr "Metode untuk menyaring alasan yang tersedia bagi jenis ini. Manual: pilih dari daftar tetap. Domain: saring dengan ekspresi domain Odoo. Kode Python: hitung secara terprogram."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__name
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__date_end
+msgid "New Date End"
+msgstr "Waktu Selesai Baru"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__date_start
+msgid "New Date Start"
+msgstr "Waktu Mulai Baru"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__date_end
+msgid "New end time of the slot."
+msgstr "Waktu selesai baru untuk slot."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__date_start
+msgid "New start time of the slot."
+msgstr "Waktu mulai baru untuk slot."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_summary
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_summary
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_type_id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_type_id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__note
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__note
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_needaction_counter
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_needaction_counter
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_has_error_counter
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_has_error_counter
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__message_unread_counter
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_unread_counter
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_domain
+msgid ""
+"Odoo domain expression used to filter the allowed reasons when the selection"
+" method is Domain."
+msgstr "Ekspresi domain Odoo untuk menyaring alasan yang diizinkan saat metode pemilihan adalah Domain."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__old_date_end
+msgid "Old Date End"
+msgstr "Waktu Selesai Lama"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__old_date_start
+msgid "Old Date Start"
+msgstr "Waktu Mulai Lama"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__timesheet_id
+msgid "Open timesheet whose schedule slots are being changed."
+msgstr "Lembar waktu dalam proses yang slot jadwalnya diubah."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__allowed_timesheet_ids
+msgid "Open timesheets of the employee, used as view domain."
+msgstr "Lembar waktu karyawan yang dalam proses, dipakai sebagai domain tampilan."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields.selection,name:ssi_attendance_schedule_change.selection__attendance_schedule_change_type__reason_selection_method__code
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_type_view_search
+msgid "Python Code"
+msgstr "Kode Python"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_python_code
+msgid ""
+"Python code returning a list of reason IDs when the selection method is "
+"Python Code."
+msgstr "Kode Python yang mengembalikan daftar ID alasan saat metode pemilihan adalah Kode Python."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__reason_id
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_search
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: ssi_attendance_schedule_change
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_type_view_form
+msgid "Reason Configuration"
+msgstr "Konfigurasi Alasan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_domain
+msgid "Reason Domain"
+msgstr "Domain Alasan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_python_code
+msgid "Reason Python Code"
+msgstr "Kode Python Alasan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_selection_method
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_type_view_search
+msgid "Reason Selection Method"
+msgstr "Metode Pemilihan Alasan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__reason_id
+msgid "Reason for this change, filtered by the selected type."
+msgstr "Alasan perubahan ini, disaring menurut jenis yang dipilih."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__reason_ids
+msgid "Reasons"
+msgstr "Alasan"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__allowed_reason_ids
+msgid "Reasons available for the selected type, used as view domain."
+msgstr "Alasan yang tersedia bagi jenis yang dipilih, dipakai sebagai domain tampilan."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_user_id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_user_id
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_has_sms_error
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_has_sms_error
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__schedule_change_id
+msgid "Schedule change document that owns this line."
+msgstr "Dokumen perubahan jadwal pemilik baris ini."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__schedule_id
+msgid "Schedule slot to change."
+msgstr "Slot jadwal yang akan diubah."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__detail_ids
+msgid "Schedule slots to change, with their new start and end time."
+msgstr "Slot jadwal yang akan diubah, beserta waktu mulai dan selesai barunya."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_detail__old_date_start
+msgid "Start time of the slot before the change."
+msgstr "Waktu mulai slot sebelum diubah."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_state
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_state
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo telah berlalu\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model,name:ssi_attendance_schedule_change.model_hr_timesheet
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_search
+msgid "Timesheet"
+msgstr "Lembar Waktu"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model,name:ssi_attendance_schedule_change.model_hr_timesheet_attendance_schedule
+msgid "Timesheet Attendance Schedule"
+msgstr "Jadwal Absensi Lembar Waktu"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draft'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_attendance_schedule_change.attendance_schedule_change_view_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__type_id
+msgid "Type of change that determines the available reasons."
+msgstr "Jenis perubahan yang menentukan alasan yang tersedia."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_unread
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_unread
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan Belum Dibaca"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pembuat dapat berbeda dengan penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab meninjau dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi, peninjau tidak sama dengan penyetuju"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_attendance_schedule_change
+#: model:res.groups,name:ssi_attendance_schedule_change.attendance_schedule_change_viewer_group
+msgid "Viewer"
+msgstr "Peninjau"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change__website_message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__website_message_ids
+#: model:ir.model.fields,field_description:ssi_attendance_schedule_change.field_attendance_schedule_change_type__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_attendance_schedule_change
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change__website_message_ids
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_reason__website_message_ids
+#: model:ir.model.fields,help:ssi_attendance_schedule_change.field_attendance_schedule_change_type__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"

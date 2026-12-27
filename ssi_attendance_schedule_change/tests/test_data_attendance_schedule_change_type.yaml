@@ -1,0 +1,106 @@
+scenarios:
+  - name: "Attendance Schedule Change Type - create and write"
+    steps:
+      - step: "Create the record"
+        action: "create"
+        model: "attendance_schedule_change_type"
+        save_as: "record"
+        values:
+          name: "Master Type"
+          code: "TSCT01"
+      - step: "Rename the record"
+        action: "write"
+        target: "record"
+        values:
+          name: "Master Type renamed"
+      - step: "The record keeps the new name and is active"
+        action: "assert"
+        target: "record"
+        refresh: true
+        asserts:
+          name:
+            type: "value"
+            expected: "Master Type renamed"
+          active:
+            type: "value"
+            operator: "is_truthy"
+
+  - name: "Attendance Schedule Change Reason - create and write"
+    steps:
+      - step: "Create the record"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "record"
+        values:
+          name: "Master Reason"
+          code: "TSCR01"
+      - step: "Rename the record"
+        action: "write"
+        target: "record"
+        values:
+          name: "Master Reason renamed"
+      - step: "The record keeps the new name and is active"
+        action: "assert"
+        target: "record"
+        refresh: true
+        asserts:
+          name:
+            type: "value"
+            expected: "Master Reason renamed"
+          active:
+            type: "value"
+            operator: "is_truthy"
+
+  - name: "Attendance Schedule Change Type - manual reasons restrict the document"
+    steps:
+      - step: "Create the reason"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason"
+        values:
+          name: "Manual reason"
+          code: "TSCR02"
+      - step: "Create the type with a manual list"
+        action: "create"
+        model: "attendance_schedule_change_type"
+        save_as: "change_type"
+        values:
+          name: "Manual type"
+          code: "TSCT02"
+          reason_selection_method: "manual"
+          reason_ids:
+            - - 6
+              - 0
+              - - "REC: reason.id"
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Manual reason employee"
+      - step: "Create the timesheet"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: "2024-02-01"
+          date_end: "2024-02-07"
+          working_schedule_id: "REF: resource.resource_calendar_std"
+      - step: "Create a document of this type"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+      - step: "Only the listed reason is allowed"
+        action: "assert"
+        target: "doc"
+        asserts:
+          allowed_reason_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: reason"
