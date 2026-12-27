@@ -17,7 +17,11 @@ Employee self-service attendance schedule change request and approval
 
 [//]: # (addons)
 
-This part will be replaced when running the oca-gen-addons-table script from OCA/maintainer-tools.
+Available addons
+----------------
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[ssi_attendance_schedule_change](ssi_attendance_schedule_change/) | 14.0.1.0.1 |  | Attendance Schedule Change
 
 [//]: # (end addons)
 
