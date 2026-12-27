@@ -130,13 +130,18 @@ odoo.define("ssi_attendance_schedule_change.attendance_schedule_change_tour", fu
             },
             {
                 content: "Pick the first slot of the timesheet",
-                trigger: ".ui-autocomplete .ui-menu-item:first a",
+                // ":visible" on the container must precede ":eq": closed
+                // dropdowns of the header fields stay in the DOM.
+                trigger:
+                    ".ui-autocomplete:visible .ui-menu-item:not(.o_m2o_start_typing) a:eq(0)",
                 in_modal: false,
             },
             {
+                // A new line never gets "o_field_empty", so the gate waits
+                // for the year of the fixture slots instead.
                 content: "Old time is filled from the slot",
                 trigger:
-                    ".o_field_x2many[name='detail_ids'] .o_selected_row .o_field_widget[name='old_date_start']:not(.o_field_empty)",
+                    ".o_field_x2many[name='detail_ids'] .o_selected_row .o_field_widget[name='old_date_start']:contains('/2026')",
                 run: function () {
                     // Assertion only.
                 },

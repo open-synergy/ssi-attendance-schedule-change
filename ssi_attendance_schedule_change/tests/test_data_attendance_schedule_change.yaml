@@ -263,6 +263,8 @@ scenarios:
           date: "REC: slot.date"
           check_in: "REC: slot.date_start"
           check_out: "REC: slot.date_end"
+          sheet_id: "REC: timesheet.id"
+
       - step: "The slot is present"
         action: "assert"
         target: "slot"
