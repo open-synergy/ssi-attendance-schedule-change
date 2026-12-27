@@ -1,0 +1,413 @@
+setup:
+  steps:
+    - step: "Create employee"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "Schedule Change Employee"
+
+    - step: "Create the timesheet"
+      action: "create"
+      model: "hr.timesheet"
+      save_as: "timesheet"
+      values:
+        employee_id: "REC: employee.id"
+        date_start: "2024-01-01"
+        date_end: "2024-01-07"
+        working_schedule_id: "REF: resource.resource_calendar_std"
+
+    - step: "Open the timesheet"
+      action: "call"
+      target: "timesheet"
+      method: "action_open"
+      as_user: "base.user_admin"
+      context:
+        bypass_policy_check: true
+
+    - step: "Create the schedules"
+      action: "call"
+      target: "timesheet"
+      method: "action_compute_schedule"
+      as_user: "base.user_admin"
+      context:
+        bypass_policy_check: true
+
+    - step: "Take one schedule slot"
+      action: "search"
+      model: "hr.timesheet_attendance_schedule"
+      domain:
+        - ["sheet_id", "=", "REC: timesheet.id"]
+      save_as: "slot"
+      limit: 1
+
+    - step: "Create the type"
+      action: "create"
+      model: "attendance_schedule_change_type"
+      save_as: "change_type"
+      values:
+        name:
+          "EVAL: 'Type %s' % env['attendance_schedule_change_type'].search_count([])"
+        code: "EVAL: 'TSC%s' % env['attendance_schedule_change_type'].search_count([])"
+        reason_selection_method: "domain"
+        reason_domain: "[]"
+
+scenarios:
+  - name: "Schedule Change - full workflow writes the new time to the slot"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
+                date_end: "REC: slot.date_end"
+
+      - step: "Previous time is copied onto the line"
+        action: "assert"
+        target: "doc"
+        asserts:
+          detail_ids.old_date_start:
+            type: "value"
+            expected: "REC: slot.date_start"
+          detail_ids.old_date_end:
+            type: "value"
+            expected: "REC: slot.date_end"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "The document waits for approval"
+        action: "assert"
+        target: "doc"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the document"
+        action: "call"
+        target: "doc"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "The document is done"
+        action: "assert"
+        target: "doc"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The slot holds the new time and the line keeps the old one"
+        action: "assert"
+        target: "slot"
+        refresh: true
+        asserts:
+          date_start:
+            type: "value"
+            expected: "EVAL: registry['doc'].detail_ids.date_start"
+      - step: "The line keeps the previous time and the number is filled"
+        action: "assert"
+        target: "doc"
+        refresh: true
+        asserts:
+          detail_ids.old_date_start:
+            type: "value"
+            expected: "EVAL: registry['doc'].detail_ids.date_start.replace(minute=0)"
+          name:
+            type: "value"
+            operator: "not_equals"
+            expected: "/"
+
+  - name: "Schedule Change - previous time is filled when the slot is chosen"
+    steps:
+      - step: "Choose the slot on a new line"
+        action: "form"
+        model: "attendance_schedule_change.detail"
+        save: false
+        values:
+          schedule_id: "REC: slot"
+        asserts:
+          old_date_start:
+            type: "value"
+            expected: "REC: slot.date_start"
+          old_date_end:
+            type: "value"
+            expected: "REC: slot.date_end"
+
+  - name: "Schedule Change - confirm without lines is refused"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "The document has no detail line"
+
+  - name: "Schedule Change - confirm of an unchanged line is refused"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "does not change anything"
+
+  - name: "Schedule Change - confirm on a timesheet not in progress is refused"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
+                date_end: "REC: slot.date_end"
+
+      - step: "Send the timesheet to approval"
+        action: "call"
+        target: "timesheet"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in progress"
+
+  - name: "Schedule Change - confirm of a slot with attendance is refused"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
+                date_end: "REC: slot.date_end"
+
+      - step: "Record attendance on the slot"
+        action: "create"
+        model: "hr.timesheet_attendance"
+        values:
+          employee_id: "REC: employee.id"
+          date: "REC: slot.date"
+          check_in: "REC: slot.date_start"
+          check_out: "REC: slot.date_end"
+          sheet_id: "REC: timesheet.id"
+
+      - step: "The slot is present"
+        action: "assert"
+        target: "slot"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "present"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "already has attendance"
+
+  - name: "Schedule Change - done is refused when the slot changed meanwhile"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
+                date_end: "REC: slot.date_end"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "The document waits for approval"
+        action: "assert"
+        target: "doc"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Another process changes the slot"
+        action: "write"
+        target: "slot"
+        values:
+          date_start: "EVAL: registry['slot'].date_start.replace(minute=15)"
+
+      - step: "Approve the document"
+        action: "call"
+        target: "doc"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "was changed after it was added"
+
+  - name: "Schedule Change - new end must be after new start"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_end"
+                date_end: "REC: slot.date_start"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not after the new start time"
+
+  - name: "Schedule Change - a slot is listed only once"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
+                date_end: "REC: slot.date_end"
+
+      - step: "Add the same slot again"
+        action: "create"
+        model: "attendance_schedule_change.detail"
+        values:
+          schedule_change_id: "REC: doc.id"
+          schedule_id: "REC: slot.id"
+          date_start: "REC: slot.date_start"
+          date_end: "REC: slot.date_end"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is listed more than once"
+
+  - name: "Schedule Change - rebuilding the schedules is refused"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
+                date_end: "REC: slot.date_end"
+
+      - step: "Create Schedules is refused"
+        action: "call"
+        target: "timesheet"
+        method: "action_compute_schedule"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "Attendance Schedule Change"
