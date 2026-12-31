@@ -100,19 +100,29 @@ class AttendanceScheduleChangeDetail(models.Model):
 
         :param vals_list: list of values of the lines to create
         :return: the created lines
+        :raises UserError: see ``_check_document_draft()``
         """
         for vals in vals_list:
             if vals.get("schedule_id"):
                 vals.update(self._prepare_old_date_data(vals["schedule_id"]))
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        records._check_document_draft()
+        return records
 
     def write(self, vals):
         """Refresh the slot time when the slot of a draft line changes.
 
+        The lines can only be changed while their document is draft, and
+        a line cannot be moved into a document that is not draft.
+
         :param vals: values to write
         :return: ``True``
+        :raises UserError: see ``_check_document_draft()``
         """
+        self._check_document_draft()
         result = super().write(vals)
+        if vals.get("schedule_change_id"):
+            self._check_document_draft()
         if vals.get("schedule_id"):
             drafts = self.filtered(lambda r: r.schedule_change_id.state == "draft")
             if drafts:
@@ -120,6 +130,35 @@ class AttendanceScheduleChangeDetail(models.Model):
                     self._prepare_old_date_data(vals["schedule_id"])
                 )
         return result
+
+    def unlink(self):
+        """Delete lines of draft documents only.
+
+        :return: ``True``
+        :raises UserError: see ``_check_document_draft()``
+        """
+        self._check_document_draft()
+        return super().unlink()
+
+    def _check_document_draft(self):
+        """Ensure the document of each line is still draft.
+
+        :raises UserError: when the document of a line is not draft.
+        """
+        for record in self:
+            document = record.sudo().schedule_change_id
+            if document.state != "draft":
+                raise UserError(
+                    _(
+                        """
+Context: Change attendance schedule
+Database ID: %s
+Problem: Document %s is not in draft; its lines cannot be changed
+Solution: Restart the document to draft first
+"""
+                    )
+                    % (document.id, document.display_name)
+                )
 
     def _prepare_old_date_data(self, schedule_id):
         """Read the current time of a schedule slot.
@@ -184,6 +223,28 @@ Solution: Set a new start or end time, or remove the line
                 )
                 % (document.id, schedule.id)
             )
+
+    @api.constrains("schedule_id", "schedule_change_id")
+    def _check_schedule_timesheet(self):
+        """Ensure the slot belongs to the timesheet of the document.
+
+        :raises ValidationError: when the slot is on another timesheet.
+        """
+        for record in self.sudo():
+            document = record.schedule_change_id
+            schedule = record.schedule_id
+            if schedule.sheet_id != document.timesheet_id:
+                raise ValidationError(
+                    _(
+                        """
+Context: Change attendance schedule
+Database ID: %s
+Problem: Schedule slot %s does not belong to timesheet %s
+Solution: Choose a slot of the selected timesheet
+"""
+                    )
+                    % (document.id, schedule.id, document.timesheet_id.display_name)
+                )
 
     @api.constrains("date_start", "date_end")
     def _check_date_range(self):
