@@ -23,8 +23,12 @@ class HrTimesheet(models.Model):
         """
         self.ensure_one()
         result = super(HrTimesheet, self)._get_schedule_rebuild_blockers()
-        details = self.env["attendance_schedule_change.detail"].search(
-            [("schedule_id", "in", self.schedule_ids.ids)]
+        # sudo: the record rules of the lines must not hide a document
+        # whose slots the rebuild would delete.
+        details = (
+            self.env["attendance_schedule_change.detail"]
+            .sudo()
+            .search([("schedule_id", "in", self.schedule_ids.ids)])
         )
         documents = details.mapped("schedule_change_id")
         if documents:

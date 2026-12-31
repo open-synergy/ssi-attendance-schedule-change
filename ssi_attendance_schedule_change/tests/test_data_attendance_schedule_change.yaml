@@ -411,3 +411,801 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "Attendance Schedule Change"
+
+  - name: "Schedule Change - timesheet of another employee is refused"
+    steps:
+      - step: "Create the second employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_b"
+        values:
+          name: "Second Schedule Employee"
+
+      - step: "Create the second employee timesheet"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_b"
+        values:
+          employee_id: "REC: employee_b.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-07"
+          working_schedule_id: "REF: resource.resource_calendar_std"
+
+      - step: "Open timesheet_b"
+        action: "call"
+        target: "timesheet_b"
+        method: "action_open"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Compute the schedules of timesheet_b"
+        action: "call"
+        target: "timesheet_b"
+        method: "action_compute_schedule"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Take a slot of timesheet_b"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet_b.id"]
+        save_as: "slot_b"
+        limit: 1
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet_b.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to employee"
+
+  - name: "Schedule Change - moving the document to another employee is refused"
+    steps:
+      - step: "Create the second employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_b"
+        values:
+          name: "Second Schedule Employee"
+
+      - step: "Create the second employee timesheet"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_b"
+        values:
+          employee_id: "REC: employee_b.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-07"
+          working_schedule_id: "REF: resource.resource_calendar_std"
+
+      - step: "Open timesheet_b"
+        action: "call"
+        target: "timesheet_b"
+        method: "action_open"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Compute the schedules of timesheet_b"
+        action: "call"
+        target: "timesheet_b"
+        method: "action_compute_schedule"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Take a slot of timesheet_b"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet_b.id"]
+        save_as: "slot_b"
+        limit: 1
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+
+      - step: "Change the employee"
+        action: "write"
+        target: "doc"
+        values:
+          employee_id: "REC: employee_b.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to employee"
+
+  - name: "Schedule Change - slot of another timesheet is refused"
+    steps:
+      - step: "Create the second employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_b"
+        values:
+          name: "Second Schedule Employee"
+
+      - step: "Create the second employee timesheet"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_b"
+        values:
+          employee_id: "REC: employee_b.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-07"
+          working_schedule_id: "REF: resource.resource_calendar_std"
+
+      - step: "Open timesheet_b"
+        action: "call"
+        target: "timesheet_b"
+        method: "action_open"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Compute the schedules of timesheet_b"
+        action: "call"
+        target: "timesheet_b"
+        method: "action_compute_schedule"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Take a slot of timesheet_b"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet_b.id"]
+        save_as: "slot_b"
+        limit: 1
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot_b.id"
+                date_start: "REC: slot_b.date_start"
+                date_end: "REC: slot_b.date_end"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to timesheet"
+
+  - name: "Schedule Change - changing the timesheet with old lines is refused"
+    steps:
+      - step: "Create the second timesheet of the employee"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_2"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: "2024-01-08"
+          date_end: "2024-01-14"
+          working_schedule_id: "REF: resource.resource_calendar_std"
+
+      - step: "Open timesheet_2"
+        action: "call"
+        target: "timesheet_2"
+        method: "action_open"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Compute the schedules of timesheet_2"
+        action: "call"
+        target: "timesheet_2"
+        method: "action_compute_schedule"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Take a slot of timesheet_2"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet_2.id"]
+        save_as: "slot_2nd_sheet"
+        limit: 1
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "Change the timesheet"
+        action: "write"
+        target: "doc"
+        values:
+          timesheet_id: "REC: timesheet_2.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to timesheet"
+
+  - name: "Schedule Change - moving a line to another timesheet slot is refused"
+    steps:
+      - step: "Create the second timesheet of the employee"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_2"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: "2024-01-08"
+          date_end: "2024-01-14"
+          working_schedule_id: "REF: resource.resource_calendar_std"
+
+      - step: "Open timesheet_2"
+        action: "call"
+        target: "timesheet_2"
+        method: "action_open"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Compute the schedules of timesheet_2"
+        action: "call"
+        target: "timesheet_2"
+        method: "action_compute_schedule"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "Take a slot of timesheet_2"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet_2.id"]
+        save_as: "slot_2nd_sheet"
+        limit: 1
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "Take the line"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "line"
+
+      - step: "Choose a slot of the other timesheet"
+        action: "write"
+        target: "line"
+        values:
+          schedule_id: "REC: slot_2nd_sheet.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to timesheet"
+
+  - name: "Schedule Change - allowed reason and empty reason are accepted"
+    steps:
+      - step: "Create reason A"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason_a"
+        values:
+          name: "Reason A"
+          code:
+            "EVAL: 'RSNA%s' % env['attendance_schedule_change_reason'].search_count([])"
+
+      - step: "Create reason B"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason_b"
+        values:
+          name: "Reason B"
+          code:
+            "EVAL: 'RSNB%s' % env['attendance_schedule_change_reason'].search_count([])"
+
+      - step: "Create the manual type that allows reason A only"
+        action: "create"
+        model: "attendance_schedule_change_type"
+        save_as: "manual_type"
+        values:
+          name: "Manual Type"
+          code:
+            "EVAL: 'MNL%s' % env['attendance_schedule_change_type'].search_count([])"
+          reason_selection_method: "manual"
+          reason_ids: [[6, 0, ["REC: reason_a.id"]]]
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: manual_type.id"
+          timesheet_id: "REC: timesheet.id"
+          reason_id: "REC: reason_a.id"
+
+      - step: "The allowed reason is stored"
+        action: "assert"
+        target: "doc"
+        asserts:
+          reason_id:
+            type: "m2o"
+            expected: "REC: reason_a"
+
+      - step: "Create a document without a reason"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc_no_reason"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: manual_type.id"
+          timesheet_id: "REC: timesheet.id"
+
+  - name: "Schedule Change - reason outside the type list is refused"
+    steps:
+      - step: "Create reason A"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason_a"
+        values:
+          name: "Reason A"
+          code:
+            "EVAL: 'RSNA%s' % env['attendance_schedule_change_reason'].search_count([])"
+
+      - step: "Create reason B"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason_b"
+        values:
+          name: "Reason B"
+          code:
+            "EVAL: 'RSNB%s' % env['attendance_schedule_change_reason'].search_count([])"
+
+      - step: "Create the manual type that allows reason A only"
+        action: "create"
+        model: "attendance_schedule_change_type"
+        save_as: "manual_type"
+        values:
+          name: "Manual Type"
+          code:
+            "EVAL: 'MNL%s' % env['attendance_schedule_change_type'].search_count([])"
+          reason_selection_method: "manual"
+          reason_ids: [[6, 0, ["REC: reason_a.id"]]]
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: manual_type.id"
+          timesheet_id: "REC: timesheet.id"
+          reason_id: "REC: reason_b.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not allowed for type"
+
+  - name: "Schedule Change - changing to a type that forbids the reason is refused"
+    steps:
+      - step: "Create reason A"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason_a"
+        values:
+          name: "Reason A"
+          code:
+            "EVAL: 'RSNA%s' % env['attendance_schedule_change_reason'].search_count([])"
+
+      - step: "Create reason B"
+        action: "create"
+        model: "attendance_schedule_change_reason"
+        save_as: "reason_b"
+        values:
+          name: "Reason B"
+          code:
+            "EVAL: 'RSNB%s' % env['attendance_schedule_change_reason'].search_count([])"
+
+      - step: "Create the manual type that allows reason A only"
+        action: "create"
+        model: "attendance_schedule_change_type"
+        save_as: "manual_type"
+        values:
+          name: "Manual Type"
+          code:
+            "EVAL: 'MNL%s' % env['attendance_schedule_change_type'].search_count([])"
+          reason_selection_method: "manual"
+          reason_ids: [[6, 0, ["REC: reason_a.id"]]]
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          reason_id: "REC: reason_b.id"
+
+      - step: "Change the type"
+        action: "write"
+        target: "doc"
+        values:
+          type_id: "REC: manual_type.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not allowed for type"
+
+  - name: "Schedule Change - lines are locked outside draft"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "Confirm the document"
+        action: "call"
+        target: "doc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+
+      - step: "The document waits for approval"
+        action: "assert"
+        target: "doc"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Take the line"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "line"
+
+      - step: "Take another slot of the timesheet"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet.id"]
+          - ["id", "!=", "REC: slot.id"]
+        save_as: "slot_other"
+        limit: 1
+
+      - step: "Writing a line is refused"
+        action: "write"
+        target: "line"
+        values:
+          date_start: "EVAL: registry['slot'].date_start.replace(minute=15)"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+
+      - step: "Adding a line is refused"
+        action: "create"
+        model: "attendance_schedule_change.detail"
+        values:
+          schedule_change_id: "REC: doc.id"
+          schedule_id: "REC: slot_other.id"
+          date_start: "REC: slot_other.date_start"
+          date_end: "REC: slot_other.date_end"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+
+      - step: "Deleting a line is refused"
+        action: "unlink"
+        target: "line"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+
+      - step: "Create a draft document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc_draft"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot_other.id"
+                date_start: "REC: slot_other.date_start"
+                date_end: "REC: slot_other.date_end"
+
+      - step: "Take the draft line"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc_draft.id"]
+        save_as: "draft_line"
+
+      - step: "Moving a draft line into the confirmed document is refused"
+        action: "write"
+        target: "draft_line"
+        values:
+          schedule_change_id: "REC: doc.id"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+
+  - name: "Schedule Change - lines of a draft document can be changed"
+    steps:
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "Take the line"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "line"
+
+      - step: "Change the new end time"
+        action: "write"
+        target: "line"
+        values:
+          date_end: "EVAL: registry['slot'].date_end.replace(minute=45)"
+
+      - step: "The new end time is stored"
+        action: "assert"
+        target: "line"
+        refresh: true
+        asserts:
+          date_end:
+            type: "value"
+            expected: "EVAL: registry['slot'].date_end.replace(minute=45)"
+
+      - step: "Take another slot of the timesheet"
+        action: "search"
+        model: "hr.timesheet_attendance_schedule"
+        domain:
+          - ["sheet_id", "=", "REC: timesheet.id"]
+          - ["id", "!=", "REC: slot.id"]
+        save_as: "slot_other"
+        limit: 1
+
+      - step: "Add a second line"
+        action: "create"
+        model: "attendance_schedule_change.detail"
+        save_as: "second_line"
+        values:
+          schedule_change_id: "REC: doc.id"
+          schedule_id: "REC: slot_other.id"
+          date_start: "REC: slot_other.date_start"
+          date_end: "REC: slot_other.date_end"
+
+      - step: "Delete the second line"
+        action: "unlink"
+        target: "second_line"
+
+      - step: "Only the first line remains"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "remaining"
+        expect_count: 1
+
+  - name: "Schedule Change - another user cannot reach the lines"
+    steps:
+      - step: "Create the owner user"
+        action: "create"
+        model: "res.users"
+        save_as: "owner"
+        values:
+          name: "Schedule Owner"
+          login:
+            "EVAL: 'schedule_owner_%s' %
+            env['res.users'].with_context(active_test=False).search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_attendance_schedule_change.attendance_schedule_change_user_group"
+
+      - step: "Create the outsider user"
+        action: "create"
+        model: "res.users"
+        save_as: "outsider"
+        values:
+          name: "Schedule Outsider"
+          login:
+            "EVAL: 'schedule_outsider_%s' %
+            env['res.users'].with_context(active_test=False).search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_attendance_schedule_change.attendance_schedule_change_user_group"
+
+      - step: "Link the outsider to another employee"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "Outsider Employee"
+          user_id: "REC: outsider.id"
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          user_id: "REC: owner.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "The outsider finds no line"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "hidden"
+        as_user: "outsider"
+        expect_count: 0
+
+      - step: "Take the line as the owner"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "line"
+        as_user: "owner"
+        expect_count: 1
+
+      - step: "The outsider cannot change the line"
+        action: "write"
+        target: "line"
+        as_user: "outsider"
+        values:
+          date_end: "EVAL: registry['slot'].date_end.replace(minute=45)"
+        expect_error:
+          type: "AccessError"
+
+  - name: "Schedule Change - the document owner can reach the lines"
+    steps:
+      - step: "Create the owner user"
+        action: "create"
+        model: "res.users"
+        save_as: "owner"
+        values:
+          name: "Schedule Owner"
+          login:
+            "EVAL: 'schedule_owner_%s' %
+            env['res.users'].with_context(active_test=False).search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_attendance_schedule_change.attendance_schedule_change_user_group"
+
+      - step: "Create the outsider user"
+        action: "create"
+        model: "res.users"
+        save_as: "outsider"
+        values:
+          name: "Schedule Outsider"
+          login:
+            "EVAL: 'schedule_outsider_%s' %
+            env['res.users'].with_context(active_test=False).search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_attendance_schedule_change.attendance_schedule_change_user_group"
+
+      - step: "Link the outsider to another employee"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "Outsider Employee"
+          user_id: "REC: outsider.id"
+
+      - step: "Create the document"
+        action: "create"
+        model: "attendance_schedule_change"
+        save_as: "doc"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: change_type.id"
+          timesheet_id: "REC: timesheet.id"
+          user_id: "REC: owner.id"
+          detail_ids:
+            - - 0
+              - 0
+              - schedule_id: "REC: slot.id"
+                date_start: "REC: slot.date_start"
+                date_end: "REC: slot.date_end"
+
+      - step: "The owner finds the line"
+        action: "search"
+        model: "attendance_schedule_change.detail"
+        domain:
+          - ["schedule_change_id", "=", "REC: doc.id"]
+        save_as: "line"
+        as_user: "owner"
+        expect_count: 1
+
+      - step: "The owner changes the line"
+        action: "write"
+        target: "line"
+        as_user: "owner"
+        values:
+          date_end: "EVAL: registry['slot'].date_end.replace(minute=45)"
+
+      - step: "The new end time is stored"
+        action: "assert"
+        target: "line"
+        refresh: true
+        asserts:
+          date_end:
+            type: "value"
+            expected: "EVAL: registry['slot'].date_end.replace(minute=45)"

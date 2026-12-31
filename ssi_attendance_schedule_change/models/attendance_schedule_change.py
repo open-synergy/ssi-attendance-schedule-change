@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
@@ -189,6 +189,61 @@ class AttendanceScheduleChange(models.Model):
     @api.onchange("type_id")
     def onchange_reason_id(self):
         self.reason_id = False
+
+    @api.constrains("employee_id", "timesheet_id")
+    def _check_timesheet_owner(self):
+        """Ensure the timesheet and its slots belong to the document.
+
+        :raises ValidationError: when the timesheet belongs to another
+            employee, or a line refers to a slot of another timesheet.
+        """
+        for record in self.sudo():
+            if record.timesheet_id.employee_id != record.employee_id:
+                raise ValidationError(
+                    _(
+                        """
+Context: Change attendance schedule
+Database ID: %s
+Problem: Timesheet %s does not belong to employee %s
+Solution: Choose a timesheet of the selected employee
+"""
+                    )
+                    % (
+                        record.id,
+                        record.timesheet_id.display_name,
+                        record.employee_id.display_name,
+                    )
+                )
+            record.detail_ids._check_schedule_timesheet()
+
+    @api.constrains("type_id", "reason_id")
+    def _check_reason_allowed(self):
+        """Ensure the reason is one of those allowed by the type.
+
+        A document without a reason is accepted.
+
+        :raises ValidationError: when ``reason_id`` is not one of
+            ``allowed_reason_ids``.
+        """
+        for record in self.sudo():
+            if not record.reason_id:
+                continue
+            if record.reason_id not in record.allowed_reason_ids:
+                raise ValidationError(
+                    _(
+                        """
+Context: Change attendance schedule
+Database ID: %s
+Problem: Reason %s is not allowed for type %s
+Solution: Choose a reason allowed by the selected type
+"""
+                    )
+                    % (
+                        record.id,
+                        record.reason_id.display_name,
+                        record.type_id.display_name,
+                    )
+                )
 
     @ssi_decorator.pre_confirm_check()
     def _check_schedule_change_on_confirm(self):
