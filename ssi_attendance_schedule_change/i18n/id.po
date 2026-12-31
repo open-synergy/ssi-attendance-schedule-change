@@ -19,6 +19,28 @@ msgstr ""
 
 #. module: ssi_attendance_schedule_change
 #: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Change attendance schedule\n"
+#| "Database ID: %s\n"
+#| "Problem: Timesheet %s is not in progress\n"
+#| "Solution: Use a timesheet that is in progress\n"
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Document %s is not in draft; its lines cannot be changed\n"
+"Solution: Restart the document to draft first\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Lembar waktu %s tidak dalam proses\n"
+"Solusi: Gunakan lembar waktu yang dalam proses\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
 #, python-format
 msgid ""
 "\n"
@@ -32,6 +54,28 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Waktu selesai baru tidak sesudah waktu mulai baru\n"
 "Solusi: Isi waktu selesai yang lebih akhir dari waktu mulai\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Change attendance schedule\n"
+#| "Database ID: %s\n"
+#| "Problem: Schedule slot %s does not belong to timesheet %s\n"
+#| "Solution: Choose a slot of the selected timesheet\n"
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Reason %s is not allowed for type %s\n"
+"Solution: Choose a reason allowed by the selected type\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Slot jadwal %s bukan milik lembar waktu %s\n"
+"Solusi: Pilih slot dari lembar waktu yang dipilih\n"
 
 #. module: ssi_attendance_schedule_change
 #: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change_detail.py:0
@@ -128,6 +172,28 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Baris slot jadwal %s tidak mengubah apa pun\n"
 "Solusi: Isi waktu mulai atau selesai yang baru, atau hapus barisnya\n"
+
+#. module: ssi_attendance_schedule_change
+#: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Change attendance schedule\n"
+#| "Database ID: %s\n"
+#| "Problem: Schedule slot %s does not belong to timesheet %s\n"
+#| "Solution: Choose a slot of the selected timesheet\n"
+msgid ""
+"\n"
+"Context: Change attendance schedule\n"
+"Database ID: %s\n"
+"Problem: Timesheet %s does not belong to employee %s\n"
+"Solution: Choose a timesheet of the selected employee\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah jadwal absensi\n"
+"ID Basis Data: %s\n"
+"Masalah: Slot jadwal %s bukan milik lembar waktu %s\n"
+"Solusi: Pilih slot dari lembar waktu yang dipilih\n"
 
 #. module: ssi_attendance_schedule_change
 #: code:addons/ssi_attendance_schedule_change/models/attendance_schedule_change.py:0
