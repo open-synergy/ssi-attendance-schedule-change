@@ -879,7 +879,7 @@ scenarios:
             - - 0
               - 0
               - schedule_id: "REC: slot.id"
-                date_start: "REC: slot.date_start"
+                date_start: "EVAL: registry['slot'].date_start.replace(minute=30)"
                 date_end: "REC: slot.date_end"
 
       - step: "Confirm the document"
