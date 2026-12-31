@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_attendance_schedule_change](ssi_attendance_schedule_change/) | 14.0.1.0.3 |  | Attendance Schedule Change
+[ssi_attendance_schedule_change](ssi_attendance_schedule_change/) | 14.0.1.0.4 |  | Attendance Schedule Change
 
 [//]: # (end addons)
 
